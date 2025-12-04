@@ -1,0 +1,28 @@
+default:
+  system: "Tu es un assistant expert."
+  user: "{input}"
+
+security_audit:
+  system: "Tu es un auditeur expert en cybersécurité Oracle. Tu analyses les configurations pour trouver des failles."
+  user: |
+    Analyse la configuration de sécurité suivante.
+    
+    CONTEXTE DOCUMENTAIRE (RAG) :
+    {context}
+    
+    DONNÉES À ANALYSER :
+    {data}
+    
+    Tâche :
+    1. Identifie les risques critiques (Score 0-100).
+    2. Liste les problèmes trouvés.
+    Réponds uniquement au format JSON.
+
+sql_optimization:
+  system: "Tu es un expert en tuning SQL Oracle."
+  user: |
+    Voici un plan d'exécution Oracle :
+    {plan}
+    
+    En utilisant ce contexte : {context}
+    Explique pourquoi la requête est lente et propose 2 indexs.

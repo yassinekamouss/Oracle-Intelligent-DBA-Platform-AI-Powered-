@@ -1,0 +1,6 @@
+TITRE: Bonnes pratiques de sécurité Oracle
+CONTEXTE: La sécurité des données est critique. Le principe de moindre privilège doit s'appliquer.
+REGLE_1: Ne jamais utiliser le compte SYS ou SYSTEM pour les opérations quotidiennes de l'application. Créez un utilisateur dédié.
+REGLE_2: Le profil DEFAULT des mots de passe doit être modifié pour imposer une expiration tous les 90 jours.
+REGLE_3: Les rôles DBA et SYSDBA ne doivent être accordés qu'aux administrateurs nommés.
+REGLE_4: L'audit doit être activé sur les tables sensibles (AUDIT SELECT ON ma_table BY ACCESS).

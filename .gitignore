@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# Environment Variables (SÉCURITÉ MAXIMALE)
+.env
+.env.local
+
+# Database & Storage
+chroma_db/
+*.sqlite3
+data/raw/*.csv
+data/raw/*.json
+# On garde les docs de connaissance, mais pas les logs générés
+!data/raw/.gitkeep
+
+# Logs and Reports (Optionnel : commentez si vous voulez publier des exemples)
+# reports/*.json
+# reports/*.md
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db

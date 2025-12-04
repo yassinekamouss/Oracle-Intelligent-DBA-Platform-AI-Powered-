@@ -1,0 +1,31 @@
+TITRE: Guide de Restauration et Récupération Oracle (RMAN & Flashback)
+
+SCENARIO_CRASH_TOTAL: Si la base est corrompue ou le disque crashé.
+SOLUTION:
+RUN {
+  STARTUP FORCE NOMOUNT;
+  RESTORE CONTROLFILE FROM AUTOBACKUP;
+  ALTER DATABASE MOUNT;
+  RESTORE DATABASE;
+  RECOVER DATABASE;
+  ALTER DATABASE OPEN RESETLOGS;
+}
+
+SCENARIO_POINT_IN_TIME (PITR): Pour revenir à une heure précise (ex: avant un batch buggé).
+SOLUTION:
+RUN {
+  SHUTDOWN IMMEDIATE;
+  STARTUP MOUNT;
+  SET UNTIL TIME "TO_DATE('2025-XX-XX HH:MI:SS', 'YYYY-MM-DD HH24:MI:SS')";
+  RESTORE DATABASE;
+  RECOVER DATABASE;
+  ALTER DATABASE OPEN RESETLOGS;
+}
+
+SCENARIO_TABLE_DROP: Si une table a été supprimée (DROP TABLE) par erreur.
+SOLUTION: Utiliser la Corbeille (RecycleBin) ou Flashback Table.
+SQL: FLASHBACK TABLE ma_table TO BEFORE DROP;
+
+SCENARIO_ERREUR_DONNEES: Si des données ont été modifiées par erreur (UPDATE sans WHERE).
+SOLUTION: Flashback Query.
+SQL: INSERT INTO ma_table SELECT * FROM ma_table AS OF TIMESTAMP TO_TIMESTAMP('...','...');

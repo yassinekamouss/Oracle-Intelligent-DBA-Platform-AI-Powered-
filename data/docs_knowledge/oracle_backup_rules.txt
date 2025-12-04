@@ -1,0 +1,18 @@
+TITRE: Stratégies de Sauvegarde et Restauration Oracle (RMAN)
+
+REGLE_RPO_ZERO: Si le client veut une perte de données nulle (RPO=0), la base doit être en mode ARCHIVELOG.
+REGLE_BACKUP_FULL: Une sauvegarde complète (BACKUP DATABASE) est recommandée au moins une fois par semaine (ex: Dimanche).
+REGLE_INCREMENTAL: Pour économiser de l'espace, utilisez des sauvegardes incrémentales (BACKUP INCREMENTAL LEVEL 1) les jours de semaine.
+REGLE_RETENTION: Configurez la politique de rétention avec "CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF X DAYS".
+
+SCRIPT_TYPE_FULL:
+RUN {
+  ALLOCATE CHANNEL c1 DEVICE TYPE DISK;
+  BACKUP AS COMPRESSED BACKUPSET DATABASE PLUS ARCHIVELOG;
+  DELETE NOPROMPT OBSOLETE;
+}
+
+SCRIPT_TYPE_INCREMENTAL:
+RUN {
+  BACKUP INCREMENTAL LEVEL 1 DATABASE PLUS ARCHIVELOG;
+}

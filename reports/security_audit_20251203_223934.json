@@ -1,0 +1,25 @@
+{
+    "audit_results": {
+        "critical_risks": 90,
+        "issues": [
+            {
+                "issue": "Utilisation des comptes SYS et SYSTEM avec le profil DEFAULT",
+                "description": "Les comptes SYS et SYSTEM sont activés et utilisent le profil DEFAULT. Cela contrevient à la REGLE_1, car ces comptes ne devraient pas être utilisés pour les opérations quotidiennes et ils devraient avoir un profil personnalisé avec des restrictions de mot de passe plus fortes que DEFAULT.",
+                "remediation": "Créer des comptes dédiés pour les opérations quotidiennes et restreindre l'accès aux comptes SYS et SYSTEM. Créer des profils de mot de passe plus restrictifs que DEFAULT.",
+                "rule_violated": "REGLE_1"
+            },
+            {
+                "issue": "Profil DEFAULT non modifié",
+                "description": "Plusieurs comptes utilisent le profil DEFAULT. La REGLE_2 stipule que le profil DEFAULT doit être modifié pour imposer une expiration des mots de passe tous les 90 jours. Le non-respect de cette règle augmente le risque de compromission des comptes en cas de vol de mot de passe.",
+                "remediation": "Modifier le profil DEFAULT pour imposer une politique d'expiration des mots de passe (par exemple, tous les 90 jours). Ou, affecter à chaque compte un profil avec une politique de mot de passe explicite.",
+                "rule_violated": "REGLE_2"
+            },
+            {
+                "issue": "Utilisation du profil DEFAULT pour des comptes applicatifs.",
+                "description": "Les comptes STU01, LAB_TARGET, PDBADMIN, APP_DEV, STU01_TGT et USER_TEST utilisent le profil DEFAULT. Ces comptes devraient avoir un profil spécifique avec des règles de mot de passe plus restrictives.",
+                "remediation": "Créer et affecter des profils spécifiques à chaque type d'utilisateur (application, administration, etc.) avec des politiques de mot de passe adaptées.",
+                "rule_violated": "REGLE_2"
+            }
+        ]
+    }
+}

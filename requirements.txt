@@ -1,0 +1,11 @@
+# Liste des dépendances du projet
+google-generativeai    # Pour Gemini
+chromadb               # Vector DB
+sentence-transformers  # Embeddings HuggingFace locaux
+oracledb               # Connexion Oracle (remplace cx_Oracle)
+pandas                 # Manipulation de données
+python-dotenv          # Gestion des variables d'environnement
+pdfplumber             # Pour lire les PDF de doc Oracle
+streamlit 
+streamlit-option-menu 
+plotly

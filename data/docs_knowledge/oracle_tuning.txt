@@ -1,0 +1,5 @@
+TITRE: Optimisation des performances Oracle (Tuning)
+CONTEXTE: Lorsqu'une requête SQL est lente, la première étape est de générer son plan d'exécution via EXPLAIN PLAN.
+REGLE_1: Si le plan montre un "TABLE ACCESS FULL" sur une grosse table, cela indique souvent un manque d'index. Il faut créer un index sur la colonne utilisée dans la clause WHERE.
+REGLE_2: L'utilisation de "SELECT *" est déconseillée car elle empêche l'utilisation des "Index Only Scans".
+REGLE_3: Pour les jointures lentes, vérifiez si les statistiques sont à jour avec la commande DBMS_STATS.GATHER_TABLE_STATS.
